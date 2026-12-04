@@ -1,0 +1,34 @@
+{
+  "rules": {
+    "online_players": {
+      "$uid": {
+        ".read": "auth != null",
+        ".write": "auth != null && auth.uid == $uid"
+      }
+    },
+    "matches": {
+      "$matchId": {
+        ".read": "auth != null",
+        ".write": "auth != null && (data.child('p1_uid').val() == auth.uid || data.child('p2_uid').val() == auth.uid || !data.exists())"
+      }
+    },
+    "rooms": {
+      "$roomId": {
+        ".read": "auth != null",
+        "chat": {
+          "$messageId": {
+            ".write": "auth != null && ( (!data.exists() && newData.child('senderUid').val() == auth.uid) || (!newData.exists() && data.child('senderUid').val() == auth.uid) )"
+          }
+        },
+        "invites": {
+          "$uid": {
+            ".write": "auth != null && ($uid == auth.uid || data.child('challengedUid').val() == auth.uid || !data.exists() || newData.child('acceptedByUid').val() == auth.uid)"
+          }
+        },
+        "bots": {
+          ".write": "auth != null"
+        }
+      }
+    }
+  }
+}
