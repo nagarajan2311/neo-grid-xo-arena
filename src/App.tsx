@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import arenaBackdropUrl from './assets/images/nexus_arena_backdrop_1796576457848.jpg';
+import arenaBackdropUrl from './assets/images/nexus_arena_pink_o_1796620454680.jpg';
 import { ArenaBottomDock, ArenaTopBar } from './components/ArenaHud';
 import { InGameChat } from './components/InGameChat';
 import {
@@ -624,7 +624,7 @@ export default function App() {
 
   return (
     <div
-      className="h-screen w-screen overflow-hidden flex flex-col select-none"
+      className="fixed inset-0 h-[100dvh] w-full overflow-hidden flex flex-col select-none"
       style={{ backgroundColor: theme.sceneBg }}
     >
       <TopBar
@@ -661,7 +661,8 @@ export default function App() {
           src={arenaBackdropUrl}
           alt=""
           aria-hidden="true"
-          className="pointer-events-none absolute select-none landscape:inset-0 landscape:w-full landscape:h-full landscape:object-cover landscape:object-center portrait:inset-x-0 portrait:top-1/2 portrait:-translate-y-1/2 portrait:w-full portrait:h-auto portrait:[mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_86%,transparent_100%)]"
+          referrerPolicy="no-referrer"
+          className="pointer-events-none absolute select-none landscape:inset-0 landscape:w-full landscape:h-full landscape:object-cover landscape:object-center portrait:inset-x-0 portrait:top-[56%] portrait:-translate-y-1/2 portrait:w-full portrait:h-auto portrait:[mask-image:linear-gradient(to_bottom,transparent_0%,black_14%,black_86%,transparent_100%)]"
         />
         {/* Subtle atmospheric tint during active match so live 3D tiles and pieces pop clearly */}
         <div

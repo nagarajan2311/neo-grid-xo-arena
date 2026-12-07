@@ -94,7 +94,8 @@ function detectSoftwareWebGL(): boolean {
 function getCameraGoal(
   preset: CameraPreset,
   screen: ScreenState,
-  aspect: number
+  aspect: number,
+  isPortraitViewport: boolean
 ): [THREE.Vector3, THREE.Vector3] {
   const safeAspect = Math.max(0.45, aspect);
   const vFovRad = THREE.MathUtils.degToRad(40);
@@ -106,11 +107,25 @@ function getCameraGoal(
   let requiredRadius: number;
 
   if (screen === 'TITLE_MENU') {
-    // Diagonal isometric showcase view matching the arena pedestal perspective;
-    // slightly pull back on portrait screens so the board nests cleanly between the X & O mascots
     basePos = new THREE.Vector3(5.6, 6.8, 6.4);
     target = new THREE.Vector3(0, 0.16, 0.1);
-    requiredRadius = safeAspect < 1.05 ? 6.1 : 5.15;
+
+    if (isPortraitViewport) {
+      // Portrait phones AND portrait tablets: make board smaller (~48% width)
+      // and raise it cleanly toward "Think · Play · Win" so both flanking X & O cartoons stay 100% uncovered
+      const offset = basePos.clone().sub(target);
+      const currentDist = offset.length();
+      const targetHalfWidth = 9.1;
+      const desiredDist = Math.max(currentDist, targetHalfWidth / Math.tan(hFovRad / 2));
+      offset.multiplyScalar(desiredDist / currentDist);
+
+      const halfHeight = desiredDist * Math.tan(vFovRad / 2);
+      const liftY = halfHeight * (safeAspect < 0.9 ? 0.48 : 0.44);
+      target.y -= liftY;
+      return [target.clone().add(offset), target];
+    }
+
+    requiredRadius = 5.15;
   } else if (screen === 'GRID_SELECT') {
     basePos = new THREE.Vector3(0.0, 8.6, 5.2);
     target = new THREE.Vector3(0, 0.16, 0.08);
@@ -232,8 +247,9 @@ export const Board3D: React.FC<Board3DProps> = ({
 
     renderer.setClearColor(0x000000, 0);
     renderer.outputColorSpace = THREE.SRGBColorSpace;
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    // Khronos PBR Neutral tone mapping preserves pure blue (#0000FF) with zero ACES purple hue shift
+    renderer.toneMapping = THREE.NeutralToneMapping;
+    renderer.toneMappingExposure = 1.0;
     renderer.setPixelRatio(isSoftwareGl ? 1 : Math.min(window.devicePixelRatio, 2));
     renderer.shadowMap.enabled = !isSoftwareGl;
     renderer.shadowMap.type = THREE.PCFSoftShadowMap;
@@ -260,11 +276,12 @@ export const Board3D: React.FC<Board3DProps> = ({
 
     const initW = container.clientWidth || window.innerWidth;
     const initH = Math.max(1, container.clientHeight || window.innerHeight);
-    const camera = new THREE.PerspectiveCamera(40, initW / initH, 0.1, 100);
+    const camera = new THREE.PerspectiveCamera(40, initW / initH, 0.1, 120);
     const [initPos, initTarget] = getCameraGoal(
       propsRef.current.cameraPreset,
       propsRef.current.screen,
-      initW / initH
+      initW / initH,
+      window.innerHeight > window.innerWidth
     );
     camera.position.copy(initPos);
 
@@ -274,7 +291,7 @@ export const Board3D: React.FC<Board3DProps> = ({
     controls.dampingFactor = 0.07;
     controls.enablePan = false;
     controls.minDistance = 6.2;
-    controls.maxDistance = 24.0;
+    controls.maxDistance = 56.0;
     controls.minPolarAngle = 0.12;
     controls.maxPolarAngle = Math.PI / 2.25;
     controls.update();
@@ -291,7 +308,7 @@ export const Board3D: React.FC<Board3DProps> = ({
     const hemiLight = new THREE.HemisphereLight(0xcbe2ff, 0x0b1224, 0.72);
     scene.add(hemiLight);
 
-    const keyLight = new THREE.DirectionalLight(0xfff6ea, 2.15);
+    const keyLight = new THREE.DirectionalLight(0xffffff, 1.95);
     keyLight.position.set(6.5, 11.5, 7.0);
     keyLight.castShadow = !isSoftwareGl;
     keyLight.shadow.mapSize.set(2048, 2048);
@@ -305,11 +322,11 @@ export const Board3D: React.FC<Board3DProps> = ({
     keyLight.shadow.normalBias = 0.02;
     scene.add(keyLight);
 
-    const rimLight = new THREE.DirectionalLight(0x7dd3fc, 0.82);
+    const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.75);
     rimLight.position.set(-7.5, 6.0, -7.5);
     scene.add(rimLight);
 
-    const fillLight = new THREE.DirectionalLight(0xfda4af, 0.36);
+    const fillLight = new THREE.DirectionalLight(0xe0f2fe, 0.42);
     fillLight.position.set(-6.0, 4.5, 6.0);
     scene.add(fillLight);
 
@@ -364,24 +381,26 @@ export const Board3D: React.FC<Board3DProps> = ({
     });
 
     // Glossy Injection-Molded ABS Plastic Materials for X and O!
+    // Calibrated so the 2x studio lighting rig lands directly on the cartoon X leg blue (#1678DD)
+    // without exceeding Khronos Neutral's 0.76 desaturation shoulder or washing out with white IBL
     const xPlasticMat = new THREE.MeshPhysicalMaterial({
-      color: initTheme.xPlastic,
+      color: new THREE.Color(initTheme.xPlastic).multiplyScalar(0.44),
       metalness: 0.0,
-      roughness: 0.15,
+      roughness: 0.2,
       clearcoat: 1.0,
-      clearcoatRoughness: 0.06,
+      clearcoatRoughness: 0.07,
       ior: 1.49,
-      envMapIntensity: 0.95,
+      envMapIntensity: 0.16,
     });
 
     const xCapMat = new THREE.MeshPhysicalMaterial({
-      color: new THREE.Color(initTheme.xPlastic).offsetHSL(0, 0.05, 0.09),
+      color: new THREE.Color(initTheme.xPlastic).multiplyScalar(0.48),
       metalness: 0.0,
-      roughness: 0.12,
+      roughness: 0.16,
       clearcoat: 1.0,
       clearcoatRoughness: 0.05,
       ior: 1.49,
-      envMapIntensity: 0.95,
+      envMapIntensity: 0.18,
     });
 
     const oPlasticMat = new THREE.MeshPhysicalMaterial({
@@ -856,8 +875,8 @@ export const Board3D: React.FC<Board3DProps> = ({
       accentTrimMat.color.set(t.accentColor);
       accentTrimMat.emissive.set(t.accentColor);
 
-      xPlasticMat.color.set(t.xPlastic);
-      xCapMat.color.set(t.xPlastic).offsetHSL(0, 0.05, 0.09);
+      xPlasticMat.color.set(t.xPlastic).multiplyScalar(0.44);
+      xCapMat.color.set(t.xPlastic).multiplyScalar(0.48);
       oPlasticMat.color.set(t.oPlastic);
       oCollarMat.color.set(t.oPlastic).offsetHSL(0, 0.05, 0.09);
       ghostXMat.color.set(t.xPlastic);
@@ -872,7 +891,8 @@ export const Board3D: React.FC<Board3DProps> = ({
       const [pos, target] = getCameraGoal(
         propsRef.current.cameraPreset,
         propsRef.current.screen,
-        w / h
+        w / h,
+        window.innerHeight > window.innerWidth
       );
       _targetCamPos.copy(pos);
       _targetLookAt.copy(target);
@@ -994,7 +1014,8 @@ export const Board3D: React.FC<Board3DProps> = ({
       const [pos, target] = getCameraGoal(
         propsRef.current.cameraPreset,
         propsRef.current.screen,
-        nextAspect
+        nextAspect,
+        window.innerHeight > window.innerWidth
       );
       _targetCamPos.copy(pos);
       _targetLookAt.copy(target);

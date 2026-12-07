@@ -191,10 +191,10 @@ export const DashboardBottomBar: React.FC<DashboardBottomBarProps> = ({
   return (
     <div className="shrink-0 z-10 w-full px-2.5 sm:px-5 pb-2 sm:pb-3 pt-1">
       {/* PORTRAIT LAYOUT (Phones & Portrait Tablets): Stacked compact dock with zero clipping */}
-      <div className="hidden portrait:block w-full max-w-md mx-auto space-y-1.5 sm:space-y-2">
-        {/* Row 1: Ultra-Compact Mobile Grid Size & 0.5x Game Mode Pill Selectors */}
-        <div className="flex flex-wrap items-center justify-center gap-1 sm:gap-2">
-          <div className="flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-lg sm:rounded-xl bg-[#0A1E44]/94 border border-sky-400/55 shadow-md">
+      <div className="hidden portrait:block w-full max-w-md mx-auto space-y-2">
+        {/* Row 1: Full-Width Generous Grid Size & Game Mode Pill Selectors */}
+        <div className="w-full flex items-center gap-2">
+          <div className="flex-1 grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#0A1E44]/94 border-2 border-sky-400/60 shadow-[0_6px_18px_rgba(0,0,0,0.4)]">
             {GRID_OPTIONS.map((opt) => {
               const active = selectedGridSize === opt.size;
               return (
@@ -202,9 +202,9 @@ export const DashboardBottomBar: React.FC<DashboardBottomBarProps> = ({
                   key={opt.size}
                   type="button"
                   onClick={() => onSelectGridSize(opt.size)}
-                  className={`px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg font-mono-num text-[10px] sm:text-xs font-extrabold leading-tight transition-all cursor-pointer whitespace-nowrap ${
+                  className={`py-2 px-1.5 sm:px-2.5 rounded-xl font-mono-num text-xs sm:text-sm font-extrabold leading-tight transition-all cursor-pointer whitespace-nowrap text-center ${
                     active
-                      ? 'bg-gradient-to-b from-amber-300 to-orange-500 text-slate-950 shadow'
+                      ? 'bg-gradient-to-b from-amber-300 via-amber-400 to-orange-500 text-slate-950 shadow-[0_0_12px_rgba(251,191,36,0.55)]'
                       : 'text-sky-100 hover:bg-sky-900/60'
                   }`}
                 >
@@ -214,29 +214,29 @@ export const DashboardBottomBar: React.FC<DashboardBottomBarProps> = ({
             })}
           </div>
 
-          <div className="flex items-center gap-0.5 sm:gap-1 p-0.5 sm:p-1 rounded-lg sm:rounded-xl bg-[#0A1E44]/94 border border-sky-400/55 shadow-md">
+          <div className="shrink-0 grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[#0A1E44]/94 border-2 border-sky-400/60 shadow-[0_6px_18px_rgba(0,0,0,0.4)]">
             <button
               type="button"
               onClick={() => onSelectMode('bot')}
-              className={`inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[10px] sm:text-xs font-bold leading-tight transition-all cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold leading-tight transition-all cursor-pointer whitespace-nowrap ${
                 mode === 'bot'
-                  ? 'bg-gradient-to-b from-sky-400 to-blue-600 text-white shadow'
+                  ? 'bg-gradient-to-b from-sky-400 to-blue-600 text-white shadow-[0_0_12px_rgba(56,189,248,0.55)]'
                   : 'text-sky-100 hover:bg-sky-900/60'
               }`}
             >
-              <Bot className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0" />
+              <Bot className="w-4 h-4 shrink-0" />
               <span>Bot</span>
             </button>
             <button
               type="button"
               onClick={() => onSelectMode('local')}
-              className={`inline-flex items-center gap-0.5 sm:gap-1 px-1.5 sm:px-3 py-0.5 sm:py-1 rounded-md sm:rounded-lg text-[10px] sm:text-xs font-bold leading-tight transition-all cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold leading-tight transition-all cursor-pointer whitespace-nowrap ${
                 mode === 'local'
-                  ? 'bg-gradient-to-b from-sky-400 to-blue-600 text-white shadow'
+                  ? 'bg-gradient-to-b from-sky-400 to-blue-600 text-white shadow-[0_0_12px_rgba(56,189,248,0.55)]'
                   : 'text-sky-100 hover:bg-sky-900/60'
               }`}
             >
-              <Users className="w-2.5 h-2.5 sm:w-3.5 sm:h-3.5 shrink-0" />
+              <Users className="w-4 h-4 shrink-0" />
               <span>2P</span>
             </button>
           </div>

@@ -111,7 +111,7 @@ export interface PlasticThemePalette {
 export const PLASTIC_THEMES: Record<ArenaThemeId, PlasticThemePalette> = {
   nexora: {
     id: 'nexora',
-    label: 'Blue & Berry Plastic',
+    label: 'Cartoon Blue & Berry',
     sceneBg: '#07142B',
     tableColor: '#0A1935',
     frameColor: '#162440',
@@ -119,7 +119,7 @@ export const PLASTIC_THEMES: Record<ArenaThemeId, PlasticThemePalette> = {
     tileLightColor: '#D6E2F0',
     tileDarkColor: '#667B99',
     tileHoverColor: '#38BDF8',
-    xPlastic: '#0B7BFF',
+    xPlastic: '#1678DD',
     oPlastic: '#F02C64',
     accentColor: '#00E5FF',
     xLabelClass: 'text-sky-400',
