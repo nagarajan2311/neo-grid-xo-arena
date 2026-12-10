@@ -209,6 +209,39 @@ function loadMasterBackdrop(srcUrl: string): Promise<CachedMasterBackdrop> {
       }
 
       // 2. Build O Cartoon & Pedestal pixel list on the right (x = 935..1245, y = 335..632)
+      // Pre-compute exact 244-pixel flood-fill of O's inner tongue inside the dark mouth outline
+      // so the tongue stays natural pink/red while 100% of O's chin and lips recolor seamlessly!
+      const tMinX = Math.round(1075 * sx);
+      const tMaxX = Math.round(1112 * sx);
+      const tMinY = Math.round(470 * sy);
+      const tMaxY = Math.round(485 * sy);
+      const tSeedX = Math.round(1094 * sx);
+      const tSeedY = Math.round(478 * sy);
+      const tongueSet = new Set<number>();
+      const tQueue: Array<[number, number]> = [[tSeedX, tSeedY]];
+      tongueSet.add(tSeedY * W + tSeedX);
+
+      while (tQueue.length > 0) {
+        const [tx, ty] = tQueue.shift()!;
+        const neighbors: Array<[number, number]> = [
+          [tx + 1, ty],
+          [tx - 1, ty],
+          [tx, ty + 1],
+          [tx, ty - 1],
+        ];
+        for (const [nx, ny] of neighbors) {
+          if (nx < tMinX || nx > tMaxX || ny < tMinY || ny > tMaxY) continue;
+          const pIdx = ny * W + nx;
+          if (tongueSet.has(pIdx)) continue;
+          const bOff = pIdx * 4;
+          const sum = basePixels[bOff] + basePixels[bOff + 1] + basePixels[bOff + 2];
+          if (sum >= 195) {
+            tongueSet.add(pIdx);
+            tQueue.push([nx, ny]);
+          }
+        }
+      }
+
       const ox0 = Math.round(935 * sx);
       const ox1 = Math.round(1245 * sx);
       const oy0 = Math.round(335 * sy);
@@ -218,13 +251,7 @@ function loadMasterBackdrop(srcUrl: string): Promise<CachedMasterBackdrop> {
 
       for (let y = oy0; y <= oy1; y++) {
         for (let x = ox0; x <= ox1; x++) {
-          // Keep O's inner mouth/tongue natural warm red
-          const inMouth =
-            x >= Math.round(1058 * sx) &&
-            x <= Math.round(1126 * sx) &&
-            y >= Math.round(472 * sy) &&
-            y <= Math.round(516 * sy);
-          if (inMouth) continue;
+          if (tongueSet.has(y * W + x)) continue;
 
           const offset = (y * W + x) * 4;
           const r = basePixels[offset];
