@@ -29,7 +29,7 @@ const ModalShell: React.FC<ModalShellProps> = ({
 }) => {
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#040814]/82 animate-panel-in"
+      className="absolute inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-[#040814]/82 animate-panel-in"
       role="dialog"
       aria-modal="true"
       aria-label={title}
@@ -38,9 +38,9 @@ const ModalShell: React.FC<ModalShellProps> = ({
       }}
     >
       <div
-        className={`w-full ${maxWidthClass} rounded-2xl bg-[#0D1527] border border-slate-700/80 shadow-2xl overflow-hidden`}
+        className={`w-full ${maxWidthClass} max-h-[calc(100%-1.5rem)] flex flex-col rounded-2xl bg-[#0D1527] border border-slate-700/80 shadow-2xl overflow-hidden`}
       >
-        <div className="flex items-center justify-between px-6 py-4 border-b border-slate-800">
+        <div className="flex items-center justify-between px-5 sm:px-6 py-3.5 sm:py-4 border-b border-slate-800 shrink-0">
           <h2 className="font-display font-bold text-lg text-white">{title}</h2>
           <button
             type="button"
@@ -51,7 +51,7 @@ const ModalShell: React.FC<ModalShellProps> = ({
             <X className="w-5 h-5" />
           </button>
         </div>
-        <div className="p-6 max-h-[80vh] overflow-y-auto">{children}</div>
+        <div className="p-5 sm:p-6 flex-1 min-h-0 overflow-y-auto">{children}</div>
       </div>
     </div>
   );
@@ -96,7 +96,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   if (account.isLoggedIn) {
     const winRate = stats.plays > 0 ? Math.round((stats.wins / stats.plays) * 100) : 0;
     return (
-      <ModalShell title="Player Progress Account" onClose={onClose} maxWidthClass="max-w-md">
+      <ModalShell title="Nexora Systems Unified Account" onClose={onClose} maxWidthClass="max-w-md">
         <div className="space-y-5">
           <div className="flex items-center gap-3">
             <div className="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-400/30 flex items-center justify-center text-emerald-400 font-display font-bold text-lg">
@@ -110,8 +110,8 @@ export const AccountModal: React.FC<AccountModalProps> = ({
                 <ShieldCheck className="w-3.5 h-3.5" />
                 <span>
                   {account.source === 'portal'
-                    ? 'Synced with Website Login'
-                    : 'Progress auto-saved locally'}
+                    ? 'Synced with Nexora Systems Game Zone Unified Login'
+                    : 'Linked to Nexora Systems Unified Profile'}
                 </span>
               </div>
             </div>
@@ -146,7 +146,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-700 text-rose-400 text-sm font-semibold transition-colors cursor-pointer"
             >
               <LogOut className="w-4 h-4" />
-              <span>Play as Guest</span>
+              <span>Switch to Guest</span>
             </button>
             <button
               type="button"
@@ -162,10 +162,10 @@ export const AccountModal: React.FC<AccountModalProps> = ({
   }
 
   return (
-    <ModalShell title="Save Your Progress" onClose={onClose} maxWidthClass="max-w-md">
+    <ModalShell title="Nexora Systems Unified Login" onClose={onClose} maxWidthClass="max-w-md">
       <div className="space-y-5">
         <p className="text-sm text-slate-300 leading-relaxed">
-          Play anytime without logging in. Sign in with your website player account whenever you want to keep your wins, streaks, and points saved across sessions.
+          If you are logged in to <strong className="text-white">Nexora Systems Game Zone</strong>, your unified player profile and Online PvP identity sync automatically. You can also play as a Guest anytime or link your Nexora handle below.
         </p>
 
         {stats.plays > 0 && (
@@ -181,11 +181,11 @@ export const AccountModal: React.FC<AccountModalProps> = ({
               onClick={handlePortalClick}
               className="w-full py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-colors cursor-pointer"
             >
-              Continue with Website Player Login
+              Sync with Nexora Systems Game Zone Login
             </button>
             {portalNotice && (
               <p className="text-xs text-sky-300 text-center">
-                Login request sent to parent website portal.
+                Unified login sync requested from Nexora Systems Game Zone portal.
               </p>
             )}
           </div>
@@ -197,8 +197,8 @@ export const AccountModal: React.FC<AccountModalProps> = ({
             className="block text-xs font-medium text-slate-400"
           >
             {embedded
-              ? 'Or link a player handle directly'
-              : 'Sign in with your Player Handle to save progress'}
+              ? 'Or sign in with your Nexora Systems Handle'
+              : 'Sign in with your Nexora Systems Handle (shared across all games)'}
           </label>
           <input
             id="portal-username-input"
@@ -207,7 +207,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
             required
             value={nameInput}
             onChange={(e) => setNameInput(e.target.value)}
-            placeholder="Enter player name"
+            placeholder="Enter Nexora player handle"
             className="w-full rounded-xl bg-slate-900 border border-slate-700 px-4 py-2.5 text-sm text-white placeholder:text-slate-500 focus:outline-none focus:border-emerald-400"
           />
           <div className="flex items-center justify-end gap-2 pt-1">
@@ -222,7 +222,7 @@ export const AccountModal: React.FC<AccountModalProps> = ({
               type="submit"
               className="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 text-sm font-bold transition-colors cursor-pointer"
             >
-              Sign In &amp; Save
+              Sign In &amp; Sync
             </button>
           </div>
         </form>
@@ -372,18 +372,42 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
           />
         </div>
 
-        {/* 3D Plastic Color Palette */}
-        <div className="space-y-2.5 pt-3 border-t border-slate-800">
-          <div className="text-xs font-medium text-slate-200">Plastic Piece Colors</div>
+        {/* 3D Plastic Color Palette & Custom X / O Neon Piece Hue Pickers */}
+        <div className="space-y-3 pt-3 border-t border-slate-800">
+          <div className="flex items-center justify-between">
+            <span className="text-xs font-medium text-slate-200">
+              Plastic Piece Themes &amp; Custom Neon Hues
+            </span>
+            {(settings.customXColor || settings.customOColor) && (
+              <button
+                type="button"
+                onClick={() =>
+                  onUpdateSettings({ customXColor: undefined, customOColor: undefined })
+                }
+                className="text-[11px] font-semibold text-sky-400 hover:text-sky-300 transition-colors cursor-pointer"
+              >
+                Reset to Theme Default
+              </button>
+            )}
+          </div>
+
+          {/* Theme Presets */}
           <div className="grid grid-cols-2 gap-2">
             {(Object.keys(PLASTIC_THEMES) as ArenaThemeId[]).map((id) => {
               const t = PLASTIC_THEMES[id];
-              const active = settings.theme === id;
+              const active =
+                settings.theme === id && !settings.customXColor && !settings.customOColor;
               return (
                 <button
                   key={id}
                   type="button"
-                  onClick={() => onUpdateSettings({ theme: id })}
+                  onClick={() =>
+                    onUpdateSettings({
+                      theme: id,
+                      customXColor: undefined,
+                      customOColor: undefined,
+                    })
+                  }
                   className={`flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs font-medium transition-colors cursor-pointer ${
                     active
                       ? 'bg-sky-500/15 border-sky-400/50 text-white'
@@ -405,6 +429,171 @@ export const SettingsModal: React.FC<SettingsModalProps> = ({
               );
             })}
           </div>
+
+          {/* Individual X and O Neon Plastic Hue Color Pickers */}
+          {(() => {
+            const basePalette = PLASTIC_THEMES[settings.theme] || PLASTIC_THEMES.nexora;
+            const activeXHex = (settings.customXColor || basePalette.xPlastic).toUpperCase();
+            const activeOHex = (settings.customOColor || basePalette.oPlastic).toUpperCase();
+            const xNeonSwatches = [
+              '#1678DD',
+              '#00E5FF',
+              '#10B981',
+              '#8B5CF6',
+              '#3B82F6',
+              '#F59E0B',
+            ];
+            const oNeonSwatches = [
+              '#F02C64',
+              '#FF2A85',
+              '#EC4899',
+              '#F97316',
+              '#EF4444',
+              '#EAB308',
+            ];
+
+            return (
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                {/* X Piece Neon Color Picker Card */}
+                <div className="rounded-xl bg-slate-900/85 border border-slate-800 p-3 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="w-6 h-6 rounded-lg border border-white/40 flex items-center justify-center font-display font-black text-xs text-white shadow"
+                        style={{
+                          backgroundColor: activeXHex,
+                          boxShadow: `0 0 12px ${activeXHex}88`,
+                        }}
+                      >
+                        X
+                      </span>
+                      <div>
+                        <div className="text-xs font-bold text-white">X Piece Hue</div>
+                        <div className="text-[10px] font-mono-num text-slate-400">
+                          {activeXHex}
+                        </div>
+                      </div>
+                    </div>
+
+                    <label
+                      htmlFor="custom-x-color-picker"
+                      title="Pick custom X neon plastic color"
+                      className="relative inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-semibold text-sky-200 cursor-pointer transition-colors"
+                    >
+                      <span
+                        className="w-3.5 h-3.5 rounded-sm border border-white/40"
+                        style={{ backgroundColor: activeXHex }}
+                      />
+                      <span>Color Picker</span>
+                      <input
+                        id="custom-x-color-picker"
+                        type="color"
+                        value={activeXHex}
+                        onChange={(e) =>
+                          onUpdateSettings({ customXColor: e.target.value.toUpperCase() })
+                        }
+                        aria-label="Customize X piece neon plastic hue"
+                        className="sr-only"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-1.5 pt-0.5">
+                    {xNeonSwatches.map((hex) => {
+                      const isSelected = activeXHex.toUpperCase() === hex.toUpperCase();
+                      return (
+                        <button
+                          key={hex}
+                          type="button"
+                          onClick={() => onUpdateSettings({ customXColor: hex })}
+                          title={`Set X piece to ${hex}`}
+                          aria-label={`Set X piece color to ${hex}`}
+                          className={`w-6 h-6 rounded-lg border transition-transform cursor-pointer ${
+                            isSelected
+                              ? 'border-white scale-110 ring-2 ring-white/70'
+                              : 'border-white/25 hover:scale-105'
+                          }`}
+                          style={{
+                            backgroundColor: hex,
+                            boxShadow: isSelected ? `0 0 10px ${hex}` : undefined,
+                          }}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+
+                {/* O Piece Neon Color Picker Card */}
+                <div className="rounded-xl bg-slate-900/85 border border-slate-800 p-3 space-y-2.5">
+                  <div className="flex items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span
+                        className="w-6 h-6 rounded-full border border-white/40 flex items-center justify-center font-display font-black text-xs text-white shadow"
+                        style={{
+                          backgroundColor: activeOHex,
+                          boxShadow: `0 0 12px ${activeOHex}88`,
+                        }}
+                      >
+                        O
+                      </span>
+                      <div>
+                        <div className="text-xs font-bold text-white">O Piece Hue</div>
+                        <div className="text-[10px] font-mono-num text-slate-400">
+                          {activeOHex}
+                        </div>
+                      </div>
+                    </div>
+
+                    <label
+                      htmlFor="custom-o-color-picker"
+                      title="Pick custom O neon plastic color"
+                      className="relative inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 border border-slate-600 text-[11px] font-semibold text-rose-200 cursor-pointer transition-colors"
+                    >
+                      <span
+                        className="w-3.5 h-3.5 rounded-full border border-white/40"
+                        style={{ backgroundColor: activeOHex }}
+                      />
+                      <span>Color Picker</span>
+                      <input
+                        id="custom-o-color-picker"
+                        type="color"
+                        value={activeOHex}
+                        onChange={(e) =>
+                          onUpdateSettings({ customOColor: e.target.value.toUpperCase() })
+                        }
+                        aria-label="Customize O piece neon plastic hue"
+                        className="sr-only"
+                      />
+                    </label>
+                  </div>
+
+                  <div className="flex items-center justify-between gap-1.5 pt-0.5">
+                    {oNeonSwatches.map((hex) => {
+                      const isSelected = activeOHex.toUpperCase() === hex.toUpperCase();
+                      return (
+                        <button
+                          key={hex}
+                          type="button"
+                          onClick={() => onUpdateSettings({ customOColor: hex })}
+                          title={`Set O piece to ${hex}`}
+                          aria-label={`Set O piece color to ${hex}`}
+                          className={`w-6 h-6 rounded-full border transition-transform cursor-pointer ${
+                            isSelected
+                              ? 'border-white scale-110 ring-2 ring-white/70'
+                              : 'border-white/25 hover:scale-105'
+                          }`}
+                          style={{
+                            backgroundColor: hex,
+                            boxShadow: isSelected ? `0 0 10px ${hex}` : undefined,
+                          }}
+                        />
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+            );
+          })()}
         </div>
 
         {/* FX Audio */}

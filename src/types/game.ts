@@ -2,7 +2,7 @@ export type Mark = 'X' | 'O';
 export type CellValue = Mark | null;
 
 export type GridSize = 3 | 6 | 9;
-export type GameMode = 'bot' | 'local';
+export type GameMode = 'bot' | 'local' | 'online';
 export type BotDifficulty = 'easy' | 'medium' | 'hard';
 export type BlitzSeconds = 0 | 5 | 10 | 30;
 export type ArenaThemeId = 'nexora' | 'arcade' | 'mint' | 'amber';
@@ -13,7 +13,7 @@ export type CameraPreset = 'isometric' | 'top' | 'angled';
 export interface WinResult {
   winner: Mark;
   line: number[];
-  reason?: 'line' | 'timeout';
+  reason?: 'line' | 'timeout' | 'forfeit';
 }
 
 export interface MoveRecord {
@@ -23,13 +23,48 @@ export interface MoveRecord {
   moveNumber: number;
 }
 
+export interface PublicRoomSummary {
+  roomCode: string;
+  hostUsername: string;
+  gridSize: GridSize;
+  blitzSeconds: BlitzSeconds;
+}
+
+export interface OnlinePvPRoomState {
+  roomCode: string;
+  gridSize: GridSize;
+  blitzSeconds: BlitzSeconds;
+  status: 'waiting' | 'playing' | 'finished';
+  myMark: Mark;
+  players: {
+    X: { username: string; avatarIndex: number; connected: boolean } | null;
+    O: { username: string; avatarIndex: number; connected: boolean } | null;
+  };
+  board: CellValue[];
+  currentTurn: Mark;
+  moves: MoveRecord[];
+  lastMoveIndex: number | null;
+  winResult: WinResult | null;
+  isDraw: boolean;
+  sessionScore: { X: number; O: number; draws: number };
+  rematchVotes: Mark[];
+}
+
 export interface ChatMessage {
   id: string;
   sender: string;
-  senderRole: 'self' | 'opponent' | 'system';
+  senderRole: 'self' | 'opponent' | 'system' | 'moderator';
   mark?: Mark;
   text: string;
   timestamp: number;
+  roomNumber?: number;
+  inviteRoomCode?: string;
+  inviteGridSize?: GridSize;
+  inviteBlitzSeconds?: BlitzSeconds;
+  challengeType?: 'open' | 'personal';
+  targetPlayerName?: string;
+  targetBotId?: string;
+  acceptedBy?: string;
 }
 
 export interface MatchSummary {
@@ -65,6 +100,8 @@ export interface PlayerAccount {
 
 export interface GameSettings {
   theme: ArenaThemeId;
+  customXColor?: string;
+  customOColor?: string;
   soundEnabled: boolean;
   soundVolume: number;
   musicTrack: MusicTrackId;

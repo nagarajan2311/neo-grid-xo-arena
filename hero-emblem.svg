@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 175">
+  <defs>
+    <linearGradient id="crestBg" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#1e293b"/>
+      <stop offset="100%" stop-color="#0f172a"/>
+    </linearGradient>
+    <linearGradient id="crownGold" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde047"/>
+      <stop offset="100%" stop-color="#eab308"/>
+    </linearGradient>
+    <linearGradient id="pillAmber" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="50%" stop-color="#fbbf24"/>
+      <stop offset="100%" stop-color="#f59e0b"/>
+    </linearGradient>
+  </defs>
+  <!-- Crown -->
+  <path d="M162,36 L156,14 L176,25 L190,6 L204,25 L224,14 L218,36 Z" fill="url(#crownGold)" stroke="#ca8a04" stroke-width="2" stroke-linejoin="round"/>
+  <!-- Shield Frame -->
+  <path d="M40,48 C40,38 48,32 58,32 L322,32 C332,32 340,38 340,48 L330,118 C328,128 318,136 308,136 L72,136 C62,136 52,128 50,118 Z" fill="url(#crestBg)" stroke="#38bdf8" stroke-width="3" opacity="0.96"/>
+  <!-- Side Stars -->
+  <polygon points="44,82 48,90 57,91 50,97 52,106 44,101 36,106 38,97 31,91 40,90" fill="#fde047"/>
+  <polygon points="336,82 340,90 349,91 342,97 344,106 336,101 328,106 330,97 323,91 332,90" fill="#fde047"/>
+  <!-- Lower Orange Pill -->
+  <rect x="92" y="122" width="196" height="32" rx="16" fill="url(#pillAmber)" stroke="#ffffff" stroke-width="1.5" stroke-opacity="0.4"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280">
+  <defs>
+    <linearGradient id="leafA" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#8ce949"/>
+      <stop offset="60%" stop-color="#40c057"/>
+      <stop offset="100%" stop-color="#1e6b2d"/>
+    </linearGradient>
+    <linearGradient id="leafB" x1="0%" y1="100%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2b8a3e"/>
+      <stop offset="100%" stop-color="#69db7c"/>
+    </linearGradient>
+  </defs>
+  <!-- Back Dark Leaves -->
+  <path d="M0,280 C12,180 65,110 140,85 C115,155 75,220 35,280 Z" fill="#237032"/>
+  <path d="M0,280 C45,215 125,180 215,185 C155,225 98,258 45,280 Z" fill="#1e612b"/>
+  <!-- Mid Vibrant Palm / Fern Leaves -->
+  <path d="M-10,280 C15,150 40,65 88,20 C95,95 65,185 20,280 Z" fill="url(#leafA)"/>
+  <path d="M10,280 C55,195 110,145 182,125 C140,185 88,238 40,280 Z" fill="url(#leafB)"/>
+  <path d="M35,280 C95,235 165,220 242,235 C180,262 115,278 65,280 Z" fill="url(#leafA)"/>
+  <!-- Leaf Veins -->
+  <path d="M10,265 Q52,140 86,28" fill="none" stroke="#b2f268" stroke-width="2.5" opacity="0.65"/>
+  <path d="M25,270 Q95,190 176,130" fill="none" stroke="#b2f268" stroke-width="2.5" opacity="0.65"/>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 280">
+  <defs>
+    <linearGradient id="rLeafA" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#8ce949"/>
+      <stop offset="60%" stop-color="#40c057"/>
+      <stop offset="100%" stop-color="#1e6b2d"/>
+    </linearGradient>
+    <linearGradient id="rLeafB" x1="100%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#2b8a3e"/>
+      <stop offset="100%" stop-color="#69db7c"/>
+    </linearGradient>
+  </defs>
+  <path d="M260,280 C248,180 195,110 120,85 C145,155 185,220 225,280 Z" fill="#237032"/>
+  <path d="M260,280 C215,215 135,180 45,185 C105,225 162,258 215,280 Z" fill="#1e612b"/>
+  <path d="M270,280 C245,150 220,65 172,20 C165,95 195,185 240,280 Z" fill="url(#rLeafA)"/>
+  <path d="M250,280 C205,195 150,145 78,125 C120,185 172,238 220,280 Z" fill="url(#rLeafB)"/>
+  <path d="M225,280 C165,235 95,220 18,235 C80,262 145,278 195,280 Z" fill="url(#rLeafA)"/>
+  <path d="M250,265 Q208,140 174,28" fill="none" stroke="#b2f268" stroke-width="2.5" opacity="0.65"/>
+  <path d="M235,270 Q165,190 84,130" fill="none" stroke="#b2f268" stroke-width="2.5" opacity="0.65"/>
+</svg>

@@ -1,0 +1,91 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="skyGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#228be6"/>
+      <stop offset="35%" stop-color="#4dabf7"/>
+      <stop offset="72%" stop-color="#8ce0ff"/>
+      <stop offset="100%" stop-color="#d0f4ff"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="22%" r="45%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.55"/>
+      <stop offset="45%" stop-color="#a5f3fc" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#4dabf7" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="cloudGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="70%" stop-color="#eef9ff"/>
+      <stop offset="100%" stop-color="#cbeeff"/>
+    </linearGradient>
+    <linearGradient id="cloudBackGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="100%" stop-color="#b8ebff" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Sky Backdrop -->
+  <rect width="1920" height="1080" fill="url(#skyGrad)"/>
+  <rect width="1920" height="1080" fill="url(#sunGlow)"/>
+
+  <!-- Subtle Sunburst Rays -->
+  <g opacity="0.14" fill="#ffffff">
+    <polygon points="960,180 540,0 710,0"/>
+    <polygon points="960,180 860,0 1060,0"/>
+    <polygon points="960,180 1210,0 1390,0"/>
+    <polygon points="960,180 1580,0 1820,0"/>
+    <polygon points="960,180 110,0 340,0"/>
+  </g>
+
+  <!-- Distant Soft Cloud Bank -->
+  <g fill="url(#cloudBackGrad)">
+    <path d="M-80,680 C20,580 160,570 250,620 C320,530 480,530 560,610 C650,550 790,565 860,640 C950,565 1110,570 1190,645 C1280,555 1440,560 1520,630 C1610,545 1780,555 1860,625 C1920,590 1980,620 2000,670 L2000,1080 L-80,1080 Z"/>
+  </g>
+
+  <!-- Midground Fluffy Clouds Left -->
+  <g fill="url(#cloudGrad)" opacity="0.92">
+    <circle cx="140" cy="430" r="68"/>
+    <circle cx="220" cy="405" r="88"/>
+    <circle cx="315" cy="425" r="72"/>
+    <circle cx="385" cy="450" r="50"/>
+    <rect x="95" y="425" width="320" height="75" rx="37"/>
+
+    <circle cx="520" cy="285" r="34"/>
+    <circle cx="565" cy="272" r="44"/>
+    <circle cx="615" cy="286" r="32"/>
+    <rect x="495" y="282" width="145" height="36" rx="18"/>
+  </g>
+
+  <!-- Midground Fluffy Clouds Right -->
+  <g fill="url(#cloudGrad)" opacity="0.92">
+    <circle cx="1510" cy="445" r="60"/>
+    <circle cx="1595" cy="415" r="85"/>
+    <circle cx="1690" cy="430" r="70"/>
+    <circle cx="1775" cy="455" r="55"/>
+    <rect x="1465" y="438" width="350" height="72" rx="36"/>
+
+    <circle cx="1290" cy="235" r="28"/>
+    <circle cx="1330" cy="222" r="38"/>
+    <circle cx="1375" cy="236" r="26"/>
+    <rect x="1268" y="232" width="128" height="30" rx="15"/>
+  </g>
+
+  <!-- Foreground Lower Cloud Cushion -->
+  <g fill="url(#cloudGrad)">
+    <circle cx="80" cy="790" r="140"/>
+    <circle cx="260" cy="760" r="150"/>
+    <circle cx="450" cy="805" r="130"/>
+    <circle cx="660" cy="835" r="120"/>
+    <circle cx="1260" cy="835" r="125"/>
+    <circle cx="1460" cy="800" r="145"/>
+    <circle cx="1670" cy="760" r="155"/>
+    <circle cx="1860" cy="795" r="145"/>
+    <rect x="-50" y="790" width="2020" height="320"/>
+  </g>
+
+  <!-- Tiny Sparkle Stars in Upper Sky -->
+  <g fill="#ffffff" opacity="0.65">
+    <circle cx="310" cy="175" r="3"/>
+    <circle cx="745" cy="145" r="2.5"/>
+    <circle cx="1175" cy="155" r="3"/>
+    <circle cx="1610" cy="195" r="2.5"/>
+  </g>
+</svg>

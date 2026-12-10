@@ -1,0 +1,136 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 520">
+  <defs>
+    <linearGradient id="cRock" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#9e7b5c"/>
+      <stop offset="55%" stop-color="#70513b"/>
+      <stop offset="100%" stop-color="#452f21"/>
+    </linearGradient>
+    <linearGradient id="cGrass" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#94f04f"/>
+      <stop offset="60%" stop-color="#51cf66"/>
+      <stop offset="100%" stop-color="#2b8a3e"/>
+    </linearGradient>
+    <linearGradient id="waterfallGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#a5f3fc"/>
+      <stop offset="35%" stop-color="#38bdf8"/>
+      <stop offset="75%" stop-color="#22d3ee" stop-opacity="0.85"/>
+      <stop offset="100%" stop-color="#e0f7ff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="towerWall" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#f3efe6"/>
+      <stop offset="65%" stop-color="#dcd4c6"/>
+      <stop offset="100%" stop-color="#b5aa98"/>
+    </linearGradient>
+    <linearGradient id="roofBlue" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#4dabf7"/>
+      <stop offset="55%" stop-color="#1c7ed6"/>
+      <stop offset="100%" stop-color="#1864ab"/>
+    </linearGradient>
+    <filter id="waterGlow" x="-20%" y="-10%" width="140%" height="120%">
+      <feGaussianBlur stdDeviation="5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Waterfall Cascade -->
+  <g filter="url(#waterGlow)">
+    <path d="M212,248 C220,248 258,248 264,254 L276,498 L198,498 L208,254 Z" fill="url(#waterfallGrad)"/>
+    <path d="M224,250 L220,468" stroke="#ffffff" stroke-width="5" stroke-linecap="round" opacity="0.65"/>
+    <path d="M242,254 L246,445" stroke="#ffffff" stroke-width="3.5" stroke-linecap="round" opacity="0.5"/>
+    <path d="M254,262 L259,410" stroke="#cffafe" stroke-width="3" stroke-linecap="round" opacity="0.6"/>
+  </g>
+
+  <!-- Waterfall Foam & Sparkles -->
+  <g fill="#ffffff">
+    <circle cx="222" cy="252" r="9" opacity="0.9"/>
+    <circle cx="238" cy="250" r="11" opacity="0.95"/>
+    <circle cx="253" cy="253" r="8" opacity="0.88"/>
+    <circle cx="212" cy="368" r="3"/>
+    <circle cx="262" cy="332" r="2.5"/>
+    <circle cx="235" cy="402" r="3.5"/>
+    <path d="M208,325 L211,333 L219,336 L211,339 L208,347 L205,339 L197,336 L205,333 Z" opacity="0.9"/>
+    <path d="M265,388 L267,394 L273,396 L267,398 L265,404 L263,398 L257,396 L263,394 Z" opacity="0.85"/>
+  </g>
+
+  <!-- Island Rock Base (Left & Right of Waterfall) -->
+  <path d="M68,236 L216,238 L210,340 L172,370 L132,336 L92,298 Z" fill="url(#cRock)"/>
+  <path d="M262,238 L492,232 L462,298 L410,334 L362,395 L312,410 L272,348 Z" fill="url(#cRock)"/>
+  <path d="M350,236 L492,232 L462,298 L410,334 L362,395 L344,320 Z" fill="#3b2619" opacity="0.4"/>
+
+  <!-- Mini Floating Rocks -->
+  <path d="M98,358 L120,354 L126,372 L106,382 L94,370 Z" fill="url(#cRock)"/>
+  <path d="M432,366 L456,362 L462,378 L442,390 L428,378 Z" fill="url(#cRock)"/>
+
+  <!-- Grass Top Platform -->
+  <path d="M56,226 C56,192 152,174 280,174 C408,174 504,192 504,226 C504,244 474,252 448,242 C422,256 382,254 358,242 C328,256 292,256 266,244 C262,248 250,250 236,248 C222,248 212,246 206,242 C180,256 138,254 114,240 C86,250 56,242 56,226 Z" fill="url(#cGrass)"/>
+  <ellipse cx="280" cy="208" rx="185" ry="22" fill="#a9f56c" opacity="0.4"/>
+
+  <!-- Lagoon Pool Feeding Waterfall -->
+  <ellipse cx="236" cy="226" rx="34" ry="12" fill="#38bdf8"/>
+  <ellipse cx="236" cy="224" rx="26" ry="8" fill="#a5f3fc" opacity="0.8"/>
+
+  <!-- Fairytale Castle -->
+  <g>
+    <!-- Back Left Turret -->
+    <rect x="242" y="96" width="38" height="96" rx="4" fill="url(#towerWall)"/>
+    <polygon points="236,98 261,44 286,98" fill="url(#roofBlue)"/>
+    <line x1="261" y1="44" x2="261" y2="26" stroke="#ffd43b" stroke-width="3"/>
+    <polygon points="261,27 282,34 261,41" fill="#ff6b6b"/>
+
+    <!-- Back Right Turret -->
+    <rect x="358" y="92" width="40" height="100" rx="4" fill="url(#towerWall)"/>
+    <polygon points="352,94 378,38 404,94" fill="url(#roofBlue)"/>
+    <line x1="378" y1="38" x2="378" y2="20" stroke="#ffd43b" stroke-width="3"/>
+    <polygon points="378,21 399,28 378,35" fill="#ffd43b"/>
+
+    <!-- Center Tall Keep -->
+    <rect x="292" y="64" width="56" height="132" rx="4" fill="url(#towerWall)"/>
+    <polygon points="284,66 320,8 356,66" fill="url(#roofBlue)"/>
+    <line x1="320" y1="8" x2="320" y2="-4" stroke="#ffd43b" stroke-width="3"/>
+    <polygon points="320,-3 345,5 320,13" fill="#ff6b6b"/>
+    <!-- Keep Windows -->
+    <rect x="313" y="88" width="14" height="22" rx="7" fill="#334155"/>
+    <rect x="313" y="122" width="14" height="22" rx="7" fill="#334155"/>
+
+    <!-- Castle Curtain Wall & Battlements -->
+    <rect x="226" y="146" width="188" height="54" rx="4" fill="url(#towerWall)"/>
+    <rect x="226" y="138" width="18" height="12" fill="#e5dfd3"/>
+    <rect x="256" y="138" width="18" height="12" fill="#e5dfd3"/>
+    <rect x="286" y="138" width="18" height="12" fill="#e5dfd3"/>
+    <rect x="336" y="138" width="18" height="12" fill="#e5dfd3"/>
+    <rect x="366" y="138" width="18" height="12" fill="#e5dfd3"/>
+    <rect x="396" y="138" width="18" height="12" fill="#e5dfd3"/>
+
+    <!-- Front Gatehouse Arch -->
+    <path d="M298,200 L298,166 C298,150 342,150 342,166 L342,200 Z" fill="#6b4423"/>
+    <path d="M304,200 L304,168 C304,156 336,156 336,168 L336,200 Z" fill="#8b5a2b"/>
+    <line x1="320" y1="158" x2="320" y2="200" stroke="#4a2e16" stroke-width="2.5"/>
+
+    <!-- Side Turret Windows -->
+    <rect x="255" y="114" width="10" height="16" rx="5" fill="#334155"/>
+    <rect x="373" y="110" width="10" height="16" rx="5" fill="#334155"/>
+  </g>
+
+  <!-- Trees Flanking Castle -->
+  <g>
+    <!-- Left Trees -->
+    <rect x="132" y="176" width="12" height="32" rx="4" fill="#6d4526"/>
+    <circle cx="138" cy="158" r="26" fill="#2b8a3e"/>
+    <circle cx="122" cy="166" r="20" fill="#40c057"/>
+    <circle cx="154" cy="168" r="19" fill="#51cf66"/>
+
+    <rect x="178" y="182" width="10" height="26" rx="4" fill="#6d4526"/>
+    <circle cx="183" cy="168" r="20" fill="#37b24d"/>
+    <circle cx="195" cy="175" r="15" fill="#69db7c"/>
+
+    <!-- Right Trees & Bushes -->
+    <circle cx="430" cy="186" r="24" fill="#2b8a3e"/>
+    <circle cx="452" cy="192" r="20" fill="#40c057"/>
+    <circle cx="412" cy="194" r="18" fill="#51cf66"/>
+    <circle cx="100" cy="206" r="16" fill="#40c057"/>
+    <circle cx="82" cy="212" r="12" fill="#69db7c"/>
+  </g>
+</svg>

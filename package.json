@@ -5,16 +5,19 @@
   "type": "module",
   "description": "NEO-GRID: A futuristic, neon-styled multi-grid Tic-Tac-Toe (XO) game featuring smart Bot AI levels, custom synthesizers, and blitz turn timers.",
   "scripts": {
-    "dev": "vite --port=3000 --host=0.0.0.0",
+    "dev": "tsx server.ts",
     "build": "vite build",
+    "start": "tsx server.ts",
     "preview": "vite preview --port=3000 --host=0.0.0.0",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
+    "@types/express": "^5.0.6",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
     "@types/three": "^0.187.0",
+    "@types/ws": "^8.18.2",
     "@vitejs/plugin-react": "^6.3.1",
     "express": "^4.21.2",
     "lucide-react": "^1.88.0",
@@ -22,7 +25,9 @@
     "react-dom": "^19.3.1",
     "tailwindcss": "^4.3.5",
     "three": "^0.187.0",
+    "tsx": "^4.23.15",
     "typescript": "^7.0.2",
-    "vite": "^8.4.1"
+    "vite": "^8.4.1",
+    "ws": "^8.23.1"
   }
 }

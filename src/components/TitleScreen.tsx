@@ -3,12 +3,11 @@ import {
   Bot,
   Crown,
   Gamepad2,
+  Globe,
   Grid3x3,
   Play,
-  RotateCcw,
   Star,
   Trophy,
-  Undo2,
   Users,
 } from 'lucide-react';
 import type { GameMode, GridSize, PlayerStats } from '../types/game';
@@ -77,15 +76,15 @@ export const DashboardLeftPanel: React.FC<DashboardLeftPanelProps> = ({
   onSelectGridSize,
 }) => {
   return (
-    <aside className="hidden landscape:flex shrink-0 z-10 pl-1.5 sm:pl-3 lg:pl-4 xl:pl-6 [@media(max-height:540px)]:pl-1.5 items-center">
-      <div className="w-24 sm:w-28 md:w-36 lg:w-48 xl:w-52 [@media(max-height:540px)]:w-24 rounded-xl lg:rounded-2xl bg-[#0A1E44]/88 border lg:border-2 border-sky-300/60 shadow-[0_10px_28px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] p-1.5 lg:p-3 [@media(max-height:540px)]:p-1 space-y-1 lg:space-y-2.5 [@media(max-height:540px)]:space-y-1 animate-panel-in">
-        <div className="flex items-center justify-center gap-1 lg:gap-1.5 text-[9px] lg:text-xs [@media(max-height:540px)]:text-[9px] font-display font-bold text-white tracking-wide pb-0.5 lg:pb-1 border-b border-sky-400/25 whitespace-nowrap">
-          <Grid3x3 className="w-2.5 h-2.5 lg:w-4 lg:h-4 [@media(max-height:540px)]:w-2.5 [@media(max-height:540px)]:h-2.5 text-sky-300 shrink-0" />
-          <span className="lg:hidden [@media(max-height:540px)]:inline">Grid</span>
-          <span className="hidden lg:inline [@media(max-height:540px)]:hidden">Select Grid Size</span>
+    <aside className="hidden sm:flex landscape:flex pointer-events-auto absolute top-2 sm:top-2.5 lg:top-3.5 left-2 sm:left-3 lg:left-5 xl:left-6 [@media(max-height:540px)]:top-1.5 [@media(max-height:540px)]:left-2 z-20 items-start">
+      <div className="w-24 sm:w-32 md:w-36 lg:w-44 xl:w-48 [@media(max-height:540px)]:w-24 rounded-xl lg:rounded-2xl bg-[#0A1E44]/90 border lg:border-2 border-sky-300/60 shadow-[0_10px_28px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] p-1.5 sm:p-2 lg:p-2.5 [@media(max-height:540px)]:p-1 space-y-1 lg:space-y-1.5 [@media(max-height:540px)]:space-y-1 animate-panel-in">
+        <div className="flex items-center justify-center gap-1 lg:gap-1.5 text-[9px] sm:text-[10px] lg:text-xs [@media(max-height:540px)]:text-[9px] font-display font-bold text-white tracking-wide pb-0.5 lg:pb-1 border-b border-sky-400/25 whitespace-nowrap">
+          <Grid3x3 className="w-2.5 h-2.5 sm:w-3 sm:h-3 lg:w-3.5 lg:h-3.5 [@media(max-height:540px)]:w-2.5 [@media(max-height:540px)]:h-2.5 text-sky-300 shrink-0" />
+          <span className="sm:hidden [@media(max-height:540px)]:inline">Grid</span>
+          <span className="hidden sm:inline [@media(max-height:540px)]:hidden">Select Grid Size</span>
         </div>
 
-        <div className="space-y-1 lg:space-y-2 [@media(max-height:540px)]:space-y-1">
+        <div className="space-y-1 lg:space-y-1.5 [@media(max-height:540px)]:space-y-1">
           {GRID_OPTIONS.map((opt) => {
             const active = selectedGridSize === opt.size;
             return (
@@ -93,19 +92,19 @@ export const DashboardLeftPanel: React.FC<DashboardLeftPanelProps> = ({
                 key={opt.size}
                 type="button"
                 onClick={() => onSelectGridSize(opt.size)}
-                className={`w-full flex items-center justify-between px-1.5 lg:px-3.5 [@media(max-height:540px)]:px-1.5 py-1 lg:py-2.5 [@media(max-height:540px)]:py-0.5 rounded-lg lg:rounded-xl font-display font-extrabold text-[10px] lg:text-sm xl:text-base [@media(max-height:540px)]:text-[10px] transition-all cursor-pointer ${
+                className={`w-full flex items-center justify-between px-1.5 sm:px-2 lg:px-3 [@media(max-height:540px)]:px-1.5 py-1 sm:py-1.5 [@media(max-height:540px)]:py-0.5 rounded-lg lg:rounded-xl font-display font-extrabold text-[10px] sm:text-xs lg:text-sm [@media(max-height:540px)]:text-[10px] transition-all cursor-pointer ${
                   active
                     ? 'bg-gradient-to-b from-amber-300 via-amber-400 to-orange-500 text-slate-950 border lg:border-2 border-yellow-100 shadow-[0_0_16px_rgba(251,191,36,0.65)] scale-[1.02]'
                     : 'bg-[#081736]/90 hover:bg-[#0F2758] text-sky-100 border border-sky-400/35'
                 }`}
               >
                 <Grid3x3
-                  className={`w-2.5 h-2.5 lg:w-4 lg:h-4 [@media(max-height:540px)]:w-2.5 [@media(max-height:540px)]:h-2.5 shrink-0 ${
+                  className={`w-2.5 h-2.5 sm:w-3 sm:h-3 lg:w-3.5 lg:h-3.5 [@media(max-height:540px)]:w-2.5 [@media(max-height:540px)]:h-2.5 shrink-0 ${
                     active ? 'text-amber-950' : 'text-sky-300'
                   }`}
                 />
                 <span className="flex-1 text-center font-mono-num">{opt.label}</span>
-                <span className="w-2.5 lg:w-4 [@media(max-height:540px)]:w-2.5 shrink-0" aria-hidden="true" />
+                <span className="w-2.5 sm:w-3 lg:w-3.5 [@media(max-height:540px)]:w-2.5 shrink-0" aria-hidden="true" />
               </button>
             );
           })}
@@ -125,41 +124,55 @@ export const DashboardRightPanel: React.FC<DashboardRightPanelProps> = ({
   onSelectMode,
 }) => {
   return (
-    <aside className="hidden landscape:flex shrink-0 z-10 pr-1.5 sm:pr-3 lg:pr-4 xl:pr-6 [@media(max-height:540px)]:pr-1.5 items-center">
-      <div className="w-24 sm:w-28 md:w-36 lg:w-48 xl:w-52 [@media(max-height:540px)]:w-24 rounded-xl lg:rounded-2xl bg-[#0A1E44]/88 border lg:border-2 border-sky-300/60 shadow-[0_10px_28px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] p-1.5 lg:p-3 [@media(max-height:540px)]:p-1 space-y-1 lg:space-y-2.5 [@media(max-height:540px)]:space-y-1 animate-panel-in">
-        <div className="flex items-center justify-center gap-1 lg:gap-1.5 text-[9px] lg:text-xs [@media(max-height:540px)]:text-[9px] font-display font-bold text-white tracking-wide pb-0.5 lg:pb-1 border-b border-sky-400/25 whitespace-nowrap">
-          <Gamepad2 className="w-2.5 h-2.5 lg:w-4 lg:h-4 [@media(max-height:540px)]:w-2.5 [@media(max-height:540px)]:h-2.5 text-sky-300 shrink-0" />
-          <span className="lg:hidden [@media(max-height:540px)]:inline">Mode</span>
-          <span className="hidden lg:inline [@media(max-height:540px)]:hidden">Game Mode</span>
+    <aside className="hidden sm:flex landscape:flex pointer-events-auto absolute top-2 sm:top-2.5 lg:top-3.5 right-2 sm:right-3 lg:right-5 xl:right-6 [@media(max-height:540px)]:top-1.5 [@media(max-height:540px)]:right-2 z-20 items-start">
+      <div className="w-24 sm:w-32 md:w-36 lg:w-44 xl:w-48 [@media(max-height:540px)]:w-24 rounded-xl lg:rounded-2xl bg-[#0A1E44]/90 border lg:border-2 border-sky-300/60 shadow-[0_10px_28px_rgba(0,0,0,0.5),inset_0_1px_0_rgba(255,255,255,0.2)] p-1.5 sm:p-2 lg:p-2.5 [@media(max-height:540px)]:p-1 space-y-1 lg:space-y-1.5 [@media(max-height:540px)]:space-y-1 animate-panel-in">
+        <div className="flex items-center justify-center gap-1 lg:gap-1.5 text-[9px] sm:text-[10px] lg:text-xs [@media(max-height:540px)]:text-[9px] font-display font-bold text-white tracking-wide pb-0.5 lg:pb-1 border-b border-sky-400/25 whitespace-nowrap">
+          <Gamepad2 className="w-2.5 h-2.5 sm:w-3 sm:h-3 lg:w-3.5 lg:h-3.5 [@media(max-height:540px)]:w-2.5 [@media(max-height:540px)]:h-2.5 text-sky-300 shrink-0" />
+          <span className="sm:hidden [@media(max-height:540px)]:inline">Mode</span>
+          <span className="hidden sm:inline [@media(max-height:540px)]:hidden">Game Mode</span>
         </div>
 
-        <div className="space-y-1 lg:space-y-2 [@media(max-height:540px)]:space-y-1">
+        <div className="space-y-1 lg:space-y-1.5 [@media(max-height:540px)]:space-y-1">
           <button
             type="button"
             onClick={() => onSelectMode('bot')}
-            className={`w-full flex items-center gap-1 lg:gap-2.5 [@media(max-height:540px)]:gap-1 px-1.5 lg:px-3 [@media(max-height:540px)]:px-1.5 py-1 lg:py-2.5 [@media(max-height:540px)]:py-0.5 rounded-lg lg:rounded-xl font-display font-bold text-[10px] lg:text-xs xl:text-sm [@media(max-height:540px)]:text-[10px] whitespace-nowrap transition-all cursor-pointer ${
+            className={`w-full flex items-center gap-1 sm:gap-1.5 lg:gap-2 [@media(max-height:540px)]:gap-1 px-1.5 sm:px-2 lg:px-3 [@media(max-height:540px)]:px-1.5 py-1 sm:py-1.5 [@media(max-height:540px)]:py-0.5 rounded-lg lg:rounded-xl font-display font-bold text-[10px] sm:text-[11px] lg:text-xs xl:text-sm [@media(max-height:540px)]:text-[10px] whitespace-nowrap transition-all cursor-pointer ${
               mode === 'bot'
                 ? 'bg-gradient-to-b from-sky-400 to-blue-600 text-white border lg:border-2 border-sky-200 shadow-[0_0_16px_rgba(56,189,248,0.65)] scale-[1.02]'
                 : 'bg-[#081736]/90 hover:bg-[#0F2758] text-sky-100 border border-sky-400/35'
             }`}
           >
-            <Bot className="w-2.5 h-2.5 lg:w-4 lg:h-4 [@media(max-height:540px)]:w-2.5 [@media(max-height:540px)]:h-2.5 shrink-0" />
-            <span className="lg:hidden [@media(max-height:540px)]:inline truncate">vs Bot</span>
-            <span className="hidden lg:inline [@media(max-height:540px)]:hidden truncate">Player vs Bot</span>
+            <Bot className="w-2.5 h-2.5 sm:w-3 sm:h-3 lg:w-3.5 lg:h-3.5 [@media(max-height:540px)]:w-2.5 [@media(max-height:540px)]:h-2.5 shrink-0" />
+            <span className="md:hidden [@media(max-height:540px)]:inline truncate">vs Bot</span>
+            <span className="hidden md:inline [@media(max-height:540px)]:hidden truncate">Player vs Bot</span>
           </button>
 
           <button
             type="button"
             onClick={() => onSelectMode('local')}
-            className={`w-full flex items-center gap-1 lg:gap-2.5 [@media(max-height:540px)]:gap-1 px-1.5 lg:px-3 [@media(max-height:540px)]:px-1.5 py-1 lg:py-2.5 [@media(max-height:540px)]:py-0.5 rounded-lg lg:rounded-xl font-display font-bold text-[10px] lg:text-xs xl:text-sm [@media(max-height:540px)]:text-[10px] whitespace-nowrap transition-all cursor-pointer ${
+            className={`w-full flex items-center gap-1 sm:gap-1.5 lg:gap-2 [@media(max-height:540px)]:gap-1 px-1.5 sm:px-2 lg:px-3 [@media(max-height:540px)]:px-1.5 py-1 sm:py-1.5 [@media(max-height:540px)]:py-0.5 rounded-lg lg:rounded-xl font-display font-bold text-[10px] sm:text-[11px] lg:text-xs xl:text-sm [@media(max-height:540px)]:text-[10px] whitespace-nowrap transition-all cursor-pointer ${
               mode === 'local'
                 ? 'bg-gradient-to-b from-sky-400 to-blue-600 text-white border lg:border-2 border-sky-200 shadow-[0_0_16px_rgba(56,189,248,0.65)] scale-[1.02]'
                 : 'bg-[#081736]/90 hover:bg-[#0F2758] text-sky-100 border border-sky-400/35'
             }`}
           >
-            <Users className="w-2.5 h-2.5 lg:w-4 lg:h-4 [@media(max-height:540px)]:w-2.5 [@media(max-height:540px)]:h-2.5 shrink-0" />
-            <span className="lg:hidden [@media(max-height:540px)]:inline truncate">2 Players</span>
-            <span className="hidden lg:inline [@media(max-height:540px)]:hidden truncate">Two Players</span>
+            <Users className="w-2.5 h-2.5 sm:w-3 sm:h-3 lg:w-3.5 lg:h-3.5 [@media(max-height:540px)]:w-2.5 [@media(max-height:540px)]:h-2.5 shrink-0" />
+            <span className="md:hidden [@media(max-height:540px)]:inline truncate">2 Players</span>
+            <span className="hidden md:inline [@media(max-height:540px)]:hidden truncate">Two Players</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={() => onSelectMode('online')}
+            className={`w-full flex items-center gap-1 sm:gap-1.5 lg:gap-2 [@media(max-height:540px)]:gap-1 px-1.5 sm:px-2 lg:px-3 [@media(max-height:540px)]:px-1.5 py-1 sm:py-1.5 [@media(max-height:540px)]:py-0.5 rounded-lg lg:rounded-xl font-display font-bold text-[10px] sm:text-[11px] lg:text-xs xl:text-sm [@media(max-height:540px)]:text-[10px] whitespace-nowrap transition-all cursor-pointer ${
+              mode === 'online'
+                ? 'bg-gradient-to-b from-sky-400 to-blue-600 text-white border lg:border-2 border-sky-200 shadow-[0_0_16px_rgba(56,189,248,0.65)] scale-[1.02]'
+                : 'bg-[#081736]/90 hover:bg-[#0F2758] text-sky-100 border border-sky-400/35'
+            }`}
+          >
+            <Globe className="w-2.5 h-2.5 sm:w-3 sm:h-3 lg:w-3.5 lg:h-3.5 [@media(max-height:540px)]:w-2.5 [@media(max-height:540px)]:h-2.5 shrink-0" />
+            <span className="md:hidden [@media(max-height:540px)]:inline truncate">Online</span>
+            <span className="hidden md:inline [@media(max-height:540px)]:hidden truncate">Online PvP</span>
           </button>
         </div>
       </div>
@@ -174,7 +187,6 @@ interface DashboardBottomBarProps {
   onSelectGridSize: (size: GridSize) => void;
   onSelectMode: (mode: GameMode) => void;
   onStartMatch: () => void;
-  onResetShowcase: () => void;
   onOpenLeaderboard: () => void;
 }
 
@@ -185,13 +197,12 @@ export const DashboardBottomBar: React.FC<DashboardBottomBarProps> = ({
   onSelectGridSize,
   onSelectMode,
   onStartMatch,
-  onResetShowcase,
   onOpenLeaderboard,
 }) => {
   return (
     <div className="shrink-0 z-10 w-full px-2.5 sm:px-5 pb-2 sm:pb-3 pt-1">
-      {/* PORTRAIT LAYOUT (Phones & Portrait Tablets): Stacked compact dock with zero clipping */}
-      <div className="hidden portrait:block w-full max-w-md mx-auto space-y-2">
+      {/* SMALL PHONE PORTRAIT LAYOUT (< sm & portrait): Stacked compact dock with zero clipping */}
+      <div className="hidden portrait:block sm:portrait:hidden w-full max-w-md mx-auto space-y-2">
         {/* Row 1: Full-Width Generous Grid Size & Game Mode Pill Selectors */}
         <div className="w-full flex items-center gap-2">
           <div className="flex-1 grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#0A1E44]/94 border-2 border-sky-400/60 shadow-[0_6px_18px_rgba(0,0,0,0.4)]">
@@ -214,63 +225,55 @@ export const DashboardBottomBar: React.FC<DashboardBottomBarProps> = ({
             })}
           </div>
 
-          <div className="shrink-0 grid grid-cols-2 gap-1 p-1 rounded-2xl bg-[#0A1E44]/94 border-2 border-sky-400/60 shadow-[0_6px_18px_rgba(0,0,0,0.4)]">
+          <div className="shrink-0 grid grid-cols-3 gap-1 p-1 rounded-2xl bg-[#0A1E44]/94 border-2 border-sky-400/60 shadow-[0_6px_18px_rgba(0,0,0,0.4)]">
             <button
               type="button"
               onClick={() => onSelectMode('bot')}
-              className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold leading-tight transition-all cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center justify-center gap-1 px-2 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold leading-tight transition-all cursor-pointer whitespace-nowrap ${
                 mode === 'bot'
                   ? 'bg-gradient-to-b from-sky-400 to-blue-600 text-white shadow-[0_0_12px_rgba(56,189,248,0.55)]'
                   : 'text-sky-100 hover:bg-sky-900/60'
               }`}
             >
-              <Bot className="w-4 h-4 shrink-0" />
+              <Bot className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>Bot</span>
             </button>
             <button
               type="button"
               onClick={() => onSelectMode('local')}
-              className={`inline-flex items-center justify-center gap-1.5 px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold leading-tight transition-all cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center justify-center gap-1 px-2 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold leading-tight transition-all cursor-pointer whitespace-nowrap ${
                 mode === 'local'
                   ? 'bg-gradient-to-b from-sky-400 to-blue-600 text-white shadow-[0_0_12px_rgba(56,189,248,0.55)]'
                   : 'text-sky-100 hover:bg-sky-900/60'
               }`}
             >
-              <Users className="w-4 h-4 shrink-0" />
+              <Users className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
               <span>2P</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => onSelectMode('online')}
+              className={`inline-flex items-center justify-center gap-1 px-2 sm:px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold leading-tight transition-all cursor-pointer whitespace-nowrap ${
+                mode === 'online'
+                  ? 'bg-gradient-to-b from-sky-400 to-blue-600 text-white shadow-[0_0_12px_rgba(56,189,248,0.55)]'
+                  : 'text-sky-100 hover:bg-sky-900/60'
+              }`}
+            >
+              <Globe className="w-3.5 h-3.5 sm:w-4 sm:h-4 shrink-0" />
+              <span>PvP</span>
             </button>
           </div>
         </div>
 
         {/* Row 2: Armored Play Command Deck */}
-        <div className="w-full flex items-center gap-2 px-2.5 py-1.5 rounded-2xl bg-gradient-to-b from-[#0C224A]/95 to-[#06132B]/96 border-2 border-sky-400/65 shadow-[0_10px_28px_rgba(0,0,0,0.5)]">
-          <button
-            type="button"
-            disabled
-            title="Available during a match"
-            className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-[#091939] border border-sky-400/30 text-sky-200/50 text-xs font-display font-bold whitespace-nowrap cursor-not-allowed shrink-0"
-          >
-            <Undo2 className="w-4 h-4" />
-            <span className="hidden sm:inline">Undo</span>
-          </button>
-
+        <div className="w-full flex items-center justify-center px-2.5 py-1.5 rounded-2xl bg-gradient-to-b from-[#0C224A]/95 to-[#06132B]/96 border-2 border-sky-400/65 shadow-[0_10px_28px_rgba(0,0,0,0.5)]">
           <button
             type="button"
             onClick={onStartMatch}
-            className="flex-1 inline-flex items-center justify-center gap-2 py-2 px-4 rounded-xl bg-gradient-to-b from-lime-400 via-emerald-500 to-green-600 hover:from-lime-300 hover:via-emerald-400 hover:to-green-500 active:scale-[0.98] text-white font-display font-black text-lg sm:text-xl tracking-wide border-2 border-lime-200/90 shadow-[0_0_24px_rgba(34,197,94,0.6),inset_0_2px_0_rgba(255,255,255,0.45)] transition-all cursor-pointer whitespace-nowrap"
+            className="w-full inline-flex items-center justify-center gap-2 py-2 px-6 rounded-xl bg-gradient-to-b from-lime-400 via-emerald-500 to-green-600 hover:from-lime-300 hover:via-emerald-400 hover:to-green-500 active:scale-[0.98] text-white font-display font-black text-lg sm:text-xl tracking-wide border-2 border-lime-200/90 shadow-[0_0_24px_rgba(34,197,94,0.6),inset_0_2px_0_rgba(255,255,255,0.45)] transition-all cursor-pointer whitespace-nowrap"
           >
             <Play className="w-5 h-5 fill-current drop-shadow" />
             <span className="drop-shadow-[0_2px_3px_rgba(0,0,0,0.45)]">Play</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onResetShowcase}
-            title="Reset camera view"
-            className="inline-flex items-center justify-center gap-1 px-3 py-2 rounded-xl bg-[#091939] hover:bg-[#102A5C] border border-sky-400/45 text-sky-100 text-xs font-display font-bold whitespace-nowrap transition-colors cursor-pointer shrink-0"
-          >
-            <RotateCcw className="w-4 h-4 text-sky-300" />
-            <span className="hidden sm:inline">Reset</span>
           </button>
         </div>
 
@@ -310,8 +313,8 @@ export const DashboardBottomBar: React.FC<DashboardBottomBarProps> = ({
         </div>
       </div>
 
-      {/* LANDSCAPE LAYOUT (Mobile Landscape, Tablet Landscape & Desktop): Single compact bottom row */}
-      <div className="hidden landscape:flex max-w-[1360px] mx-auto items-end justify-between gap-2 sm:gap-4">
+      {/* TABLET PORTRAIT, TABLET LANDSCAPE, MOBILE LANDSCAPE & DESKTOP: Single compact bottom row */}
+      <div className="hidden sm:flex landscape:flex max-w-[1360px] mx-auto items-end justify-between gap-2 sm:gap-4">
         <button
           type="button"
           onClick={onOpenLeaderboard}
@@ -330,34 +333,14 @@ export const DashboardBottomBar: React.FC<DashboardBottomBarProps> = ({
           </div>
         </button>
 
-        <div className="flex items-center justify-center gap-1.5 sm:gap-2.5 lg:gap-3 px-2 sm:px-3 lg:px-4 py-1.5 lg:py-2 rounded-xl lg:rounded-2xl bg-gradient-to-b from-[#0C224A]/94 to-[#06132B]/96 border-2 border-sky-400/65 shadow-[0_12px_32px_rgba(0,0,0,0.55),0_0_24px_rgba(14,165,233,0.22)]">
-          <button
-            type="button"
-            disabled
-            title="Available during a match"
-            className="inline-flex items-center gap-1 lg:gap-1.5 px-2.5 lg:px-4 py-1.5 lg:py-2.5 rounded-lg lg:rounded-xl bg-[#091939] border border-sky-400/35 text-sky-200/55 text-xs lg:text-sm font-display font-bold whitespace-nowrap cursor-not-allowed"
-          >
-            <Undo2 className="w-3.5 h-3.5 lg:w-4 lg:h-4" />
-            <span className="hidden md:inline">Undo</span>
-          </button>
-
+        <div className="flex items-center justify-center px-2.5 sm:px-3.5 lg:px-4 py-1.5 lg:py-2 rounded-xl lg:rounded-2xl bg-gradient-to-b from-[#0C224A]/94 to-[#06132B]/96 border-2 border-sky-400/65 shadow-[0_12px_32px_rgba(0,0,0,0.55),0_0_24px_rgba(14,165,233,0.22)]">
           <button
             type="button"
             onClick={onStartMatch}
-            className="inline-flex items-center justify-center gap-1.5 lg:gap-2 px-6 sm:px-9 lg:px-12 py-1.5 lg:py-3 rounded-lg lg:rounded-xl bg-gradient-to-b from-lime-400 via-emerald-500 to-green-600 hover:from-lime-300 hover:via-emerald-400 hover:to-green-500 active:scale-[0.98] text-white font-display font-black text-base sm:text-xl lg:text-2xl tracking-wide border-2 border-lime-200/90 shadow-[0_0_28px_rgba(34,197,94,0.65),inset_0_2px_0_rgba(255,255,255,0.45)] transition-all cursor-pointer whitespace-nowrap"
+            className="inline-flex items-center justify-center gap-2 lg:gap-2.5 px-8 sm:px-11 lg:px-14 py-1.5 lg:py-3 rounded-lg lg:rounded-xl bg-gradient-to-b from-lime-400 via-emerald-500 to-green-600 hover:from-lime-300 hover:via-emerald-400 hover:to-green-500 active:scale-[0.98] text-white font-display font-black text-base sm:text-xl lg:text-2xl tracking-wide border-2 border-lime-200/90 shadow-[0_0_28px_rgba(34,197,94,0.65),inset_0_2px_0_rgba(255,255,255,0.45)] transition-all cursor-pointer whitespace-nowrap"
           >
             <Play className="w-4 h-4 sm:w-5 sm:h-5 lg:w-6 lg:h-6 fill-current drop-shadow" />
             <span className="drop-shadow-[0_2px_3px_rgba(0,0,0,0.45)]">Play</span>
-          </button>
-
-          <button
-            type="button"
-            onClick={onResetShowcase}
-            title="Reset camera view"
-            className="inline-flex items-center gap-1 lg:gap-1.5 px-2.5 lg:px-4 py-1.5 lg:py-2.5 rounded-lg lg:rounded-xl bg-[#091939] hover:bg-[#102A5C] border border-sky-400/45 text-sky-100 text-xs lg:text-sm font-display font-bold whitespace-nowrap transition-colors cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5 lg:w-4 lg:h-4 text-sky-300" />
-            <span className="hidden md:inline">Reset</span>
           </button>
         </div>
 

@@ -110,8 +110,8 @@ function getCameraGoal(
     basePos = new THREE.Vector3(5.6, 6.8, 6.4);
     target = new THREE.Vector3(0, 0.16, 0.1);
 
-    if (isPortraitViewport) {
-      // Portrait phones AND portrait tablets: make board smaller (~48% width)
+    if (isPortraitViewport && safeAspect < 1.05) {
+      // Narrow phone portrait: make board smaller (~48% width)
       // and raise it cleanly toward "Think · Play · Win" so both flanking X & O cartoons stay 100% uncovered
       const offset = basePos.clone().sub(target);
       const currentDist = offset.length();
@@ -120,7 +120,7 @@ function getCameraGoal(
       offset.multiplyScalar(desiredDist / currentDist);
 
       const halfHeight = desiredDist * Math.tan(vFovRad / 2);
-      const liftY = halfHeight * (safeAspect < 0.9 ? 0.48 : 0.44);
+      const liftY = halfHeight * (safeAspect < 0.9 ? 0.42 : 0.22);
       target.y -= liftY;
       return [target.clone().add(offset), target];
     }
@@ -146,9 +146,29 @@ function getCameraGoal(
 
   const offset = basePos.clone().sub(target);
   const currentDist = offset.length();
-  const minFitDist = requiredRadius / Math.sin(limitingHalfFov);
+  let minFitDist = requiredRadius / Math.sin(limitingHalfFov);
+
+  // Guarantee the 3D board stays strictly between the Blue X cartoon (left <= 32%)
+  // and Pink O cartoon (right >= 69.5%) without truncating them
+  if (screen === 'TITLE_MENU') {
+    const mascotSafeHorizontalDist = 14.2 / Math.tan(hFovRad / 2);
+    minFitDist = Math.max(minFitDist, mascotSafeHorizontalDist);
+  } else if (isPortraitViewport || safeAspect < 1.35) {
+    const mascotSafeHorizontalDist = 11.4 / Math.tan(hFovRad / 2);
+    minFitDist = Math.max(minFitDist, mascotSafeHorizontalDist);
+  }
+
   if (minFitDist > currentDist) {
     offset.multiplyScalar(minFitDist / currentDist);
+  }
+
+  // On portrait or square/narrow aspect ratios during gameplay, gently raise the board
+  // toward the clear upper-middle sky so the lower X and O mascots stay 100% uncovered
+  if (screen === 'PLAYING' && (isPortraitViewport || safeAspect < 1.32)) {
+    const finalDist = offset.length();
+    const halfHeight = finalDist * Math.tan(vFovRad / 2);
+    const liftY = halfHeight * (safeAspect < 1.0 ? 0.24 : 0.16);
+    target.y -= liftY;
   }
 
   return [target.clone().add(offset), target];
